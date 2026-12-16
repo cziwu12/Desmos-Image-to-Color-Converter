@@ -1,47 +1,30 @@
+import tkinter as tk
+from tkinter import filedialog
+import cv2 as cv
+import numpy as np
 from PIL import Image 
-import matplotlib.pyplot as plt
 
-image = Image.open("john.jpg")
+path = filedialog.askopenfilename(filetypes=[
+            ("Raster images", "*.jpg *.jpeg *.png *.webp *.gif *.bmp *.tif *.tiff"), ("All files", "*.*")])
 
-pixels = image.load()
-
-x_colorTransPoints = []
-y_colorTransPoints = []
-
-for y in range(0, image.size[1]):
-    color1 = pixels[0, y]
-    for x in range(0, image.size[0]):
-        color2 = pixels[x, y]
-        if color2 != color1:
-            x_colorTransPoints.append((x, image.size[1]-y))
-        color1 = color2
-
-for x in range(0, image.size[0]):
-    color1 = pixels[x, 0]
-    for y in range(0, image.size[1]):
-        color2 = pixels[x, y]
-        if color2 != color1:
-            y_colorTransPoints.append((x, y))
-        color1 = color2
+img = cv.imread(path)
+Z = img.reshape(-1, 3)
 
 '''
-print(x_colorTransPoints)
-print("\n")
-print(y_colorTransPoints)
+ar = np.unique(Z, axis=0)
+print(ar)
+
+np.savetxt("ar_output.txt", ar)
 '''
 
-Xxcords, Xycords = map(list, zip(*x_colorTransPoints))
-Yxcords, Yycords = map(list, zip(*y_colorTransPoints))
+Z =  np.float32(Z)
 
-#print(Xxcords, Xycords)
-#print(Yxcords, Yycords)
+criteria = (cv.TERM_CRITERIA_EPS + cv.TERM_CRITERIA_MAX_ITER, 10, 1.0)
+K = 25
+ret,label,center=cv.kmeans(Z,K,None,criteria,10,cv.KMEANS_PP_CENTERS)
 
-plt.xlim(0, image.size[0])
-plt.ylim(0, image.size[1])
-plt.grid(True)
-plt.scatter(Xxcords, Xycords, c=(1, 0, 0))
-plt.scatter(Yxcords, Yycords, c=(0, 0, 1))
-plt.show()
-
-
-
+center = np.uint8(center)
+res = center[label.flatten()]
+res2 = res.reshape((img.shape))
+ 
+cv.imwrite("output.png", res2)
