@@ -15,21 +15,23 @@ Z = img.reshape(-1, 3)
 
 bgr, bgr_counts = np.unique(Z, axis=0, return_counts=True)
 bgr = bgr[np.newaxis, :, :]
-print(bgr_counts)
+rgb = (cv.cvtColor(bgr, cv.COLOR_BGR2RGB)[0, :, :])/255.0
+print(rgb)
 
 cielab = cv.cvtColor(bgr, cv.COLOR_BGR2Lab)
-cielab, cielab_counts = np.unique(cielab, axis=1, return_counts=True)
+#cielab, cielab_counts = np.unique(cielab, axis=1, return_counts=True)
 cielab = cielab[0, :, :, np.newaxis].astype(np.float32)
 
 cielab[:, 0, :] *= 100/255
 cielab[:, 1, :] -= 128
 cielab[:, 2, :] -= 128
 
-print(cielab_counts)
-
-cielab_ShtF1 = np.roll(cielab, 1, axis=0)
+#print(cielab_counts)
+print(cielab)
 
 '''
+cielab_ShtF1 = np.roll(cielab, 1, axis=0)
+
 deltaE76_result = []
 
 for i in range(len(cielab)):
@@ -43,7 +45,14 @@ for i in range(len(cielab)):
 fig = plt.figure()
 ax = fig.add_subplot(projection='3d')
 
+L = cielab[:, 0:1, :][:, 0, 0]
+a = cielab[:, 1:2, :][:, 0, 0]
+b = cielab[:, 2:3, :][:, 0, 0]
 
+ax.scatter(L, a, b, color=rgb, s=6000)
+
+plt.show()
+#print()
 
 
 
