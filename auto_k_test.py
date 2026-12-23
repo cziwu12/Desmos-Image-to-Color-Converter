@@ -16,7 +16,7 @@ Z = img.reshape(-1, 3)
 bgr, bgr_counts = np.unique(Z, axis=0, return_counts=True)
 bgr = bgr[np.newaxis, :, :]
 rgb = (cv.cvtColor(bgr, cv.COLOR_BGR2RGB)[0, :, :])/255.0
-print(rgb)
+print(bgr_counts)
 
 cielab = cv.cvtColor(bgr, cv.COLOR_BGR2Lab)
 #cielab, cielab_counts = np.unique(cielab, axis=1, return_counts=True)
@@ -26,8 +26,7 @@ cielab[:, 0, :] *= 100/255
 cielab[:, 1, :] -= 128
 cielab[:, 2, :] -= 128
 
-#print(cielab_counts)
-print(cielab)
+#print(cielab)
 
 '''
 cielab_ShtF1 = np.roll(cielab, 1, axis=0)
@@ -49,12 +48,24 @@ L = cielab[:, 0:1, :][:, 0, 0]
 a = cielab[:, 1:2, :][:, 0, 0]
 b = cielab[:, 2:3, :][:, 0, 0]
 
-ax.scatter(L, a, b, color=rgb, s=6000)
+frequencies = []
+
+for x in bgr_counts:
+    t = ((x - np.min(bgr_counts)) / (np.max(bgr_counts) - np.min(bgr_counts)))
+    y = 1 + t*(5000-1)
+    frequencies.append(y)
+
+frequencies = np.array(frequencies)
+
+ax.scatter(L, a, b, color=rgb, s=bgr_counts)
 
 plt.show()
-#print()
+print(frequencies)
+print(np.max(frequencies))
 
-
+mask = frequencies >= 10
+frequencies = frequencies[mask]
+np.savetxt("aff.txt", frequencies, fmt="%i", delimiter=",", newline="\n")
 
 
 
