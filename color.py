@@ -14,7 +14,7 @@ Z = img.reshape(-1, 3)
 Z =  np.float32(Z)
 
 criteria = (cv.TERM_CRITERIA_EPS + cv.TERM_CRITERIA_MAX_ITER, 10, 1.0)
-K = 40
+K = 15
 ret,label,center=cv.kmeans(Z,K,None,criteria,10,cv.KMEANS_PP_CENTERS)
 
 center = np.uint8(center)
@@ -24,7 +24,7 @@ res2 = res.reshape((img.shape))
 cv.imwrite("output.png", res2)
 
 label = label.reshape(img_Y, img_X)
-np.savetxt("labels.txt", label, fmt="%i", delimiter=",", newline="\n")
+np.savetxt("labels.txt", label, fmt="%i", delimiter=",")
 
 '''
 start = time.perf_counter()
