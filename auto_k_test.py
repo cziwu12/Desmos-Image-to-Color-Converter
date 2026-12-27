@@ -46,27 +46,23 @@ D_bin = np.array(light_bin_data[2])
 hue_bin_data = []
 chroma_bin_data = []
 
-for light_bin_data_i in light_bin_data:
-    light_bin_data_i = np.array(light_bin_data_i)
+for i_light_bin_data in light_bin_data:
+    i_light_bin_data = np.array(i_light_bin_data)
 
-    hue_ind = np.digitize(light_bin_data_i[:, 2:3], hue_bin)[:, 0]
-    hue_bin_data_arr = [light_bin_data_i[hue_ind == u] for u in range(1, len(hue_bin))]
+    hue_ind = np.digitize(i_light_bin_data[:, 2:3], hue_bin)[:, 0]
+    hue_bin_data_arr = [i_light_bin_data[hue_ind == u] for u in range(1, len(hue_bin))]
     hue_bin_data.append(hue_bin_data_arr)
-print(hue_bin_data)
 
 for i_hue_bin_data in hue_bin_data:
-    print(i_hue_bin_data)
     for ii_hue_bin_data in i_hue_bin_data:
         if ii_hue_bin_data.size == 0:
             continue
         ii_hue_bin_data = np.array(ii_hue_bin_data)
 
         chroma_ind = np.digitize(ii_hue_bin_data[:, 1:2], chroma_bin)[:, 0]
-        print(chroma_ind)
-        print(ii_hue_bin_data)
-        chroma_bin_data_arr = [ii_hue_bin_data[hue_ind == o] for o in range(1, len(chroma_bin))]
+        chroma_bin_data_arr = [ii_hue_bin_data[chroma_ind == o] for o in range(1, len(chroma_bin))]
         chroma_bin_data.append(chroma_bin_data_arr)
-        print(chroma_bin_data)
+print(chroma_bin_data)
 
 '''
 light_bin = np.array([0.0, 33.33, 66.66, 100.0])
