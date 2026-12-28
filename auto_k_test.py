@@ -30,7 +30,7 @@ L = cielab[:, 0:1, :][:, 0, 0]
 a = cielab[:, 1:2, :][:, 0, 0]
 b = cielab[:, 2:3, :][:, 0, 0]
 
-cielch = np.column_stack((L, np.hypot(a, b), np.atan2(b, a)))
+cielch = np.column_stack((L, np.hypot(a, b), (np.atan2(b, a) % (2 * np.pi))))
 
 light_bin = np.array([0.0, 33.33, 66.66, 100.0])
 hue_bin = np.array([0.0, 0.7854, 1.5708, 2.3562, 3.1416, 3.9270, 4.7124, 5.4978, 6.28319])
@@ -39,9 +39,6 @@ chroma_bin = np.array([0.0, 15.0, np.inf])
 light_ind = np.digitize(cielch[:, 0:1], light_bin)[:, 0]
 
 light_bin_data = [cielch[light_ind == i] for i in range(1, len(light_bin))]
-L_bin = np.array(light_bin_data[0])
-G_bin = np.array(light_bin_data[1])
-D_bin = np.array(light_bin_data[2])
 
 hue_bin_data = []
 chroma_bin_data = []
@@ -63,6 +60,8 @@ for i_hue_bin_data in hue_bin_data:
         chroma_bin_data_arr = [ii_hue_bin_data[chroma_ind == o] for o in range(1, len(chroma_bin))]
         chroma_bin_data.append(chroma_bin_data_arr)
 print(chroma_bin_data)
+
+
 
 '''
 light_bin = np.array([0.0, 33.33, 66.66, 100.0])
